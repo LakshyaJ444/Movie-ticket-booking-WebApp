@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Seats</title>
+    <style>
+        .seat { width:30px; height:30px; margin:5px; display:inline-block; text-align:center; }
+        .available { background-color:green; color:white; }
+        .booked { background-color:red; color:white; }
+    </style>
+</head>
+<body>
+    <h1>Select Seats</h1>
+    <form method="post">
+        {% for seat in seats %}
+            <label>
+                {% if seat[3] == 0 %}
+                    <input type="checkbox" name="seats" value="{{ seat[0] }}">
+                    <div class="seat available">{{ seat[1] }}-{{ seat[2] }}</div>
+                {% else %}
+                    <div class="seat booked">{{ seat[1] }}-{{ seat[2] }}</div>
+                {% endif %}
+            </label>
+        {% endfor %}
+        <br><br>
+        <button type="submit">Book Selected</button>
+    </form>
+</body>
+</html>
